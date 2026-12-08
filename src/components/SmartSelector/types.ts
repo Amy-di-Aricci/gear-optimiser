@@ -5,3 +5,8 @@ export type TSmartSelectorItem<T> = {
   disabled?: boolean;
   tintColor?: string;
 };
+
+export enum ESelectorVariant {
+  ICON = 'Icon',
+  BUTTON = 'Button',
+}

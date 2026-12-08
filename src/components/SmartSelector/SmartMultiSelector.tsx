@@ -1,11 +1,6 @@
 import { Box, Button, Stack } from '@mui/material';
-import { TSmartSelectorItem } from './types';
+import { ESelectorVariant, TSmartSelectorItem } from './types';
 import { blue } from '@mui/material/colors';
-
-export enum ESelectorVariant {
-  ICON = 'Icon',
-  BUTTON = 'Button',
-}
 
 type TSmartSelectorProps<T> = {
   currentSelectedIds: T[];

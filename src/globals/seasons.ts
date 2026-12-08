@@ -116,10 +116,10 @@ export const getSeasonsByExpansion = (expansion: EExpansion): ESeason[] => {
 
 export const getSeasonImage = (season: ESeason): string => {
   return `https://ik.imagekit.io/gearoptimizer/images/instance-img/${SEASON_IMAGES_LOOKUP[season]}.webp`;
-}
+};
 export const getExpansionImage = (expansion: EExpansion): string => {
   return `https://ik.imagekit.io/gearoptimizer/images/expansion-img/${EXPANSION_IMAGE_LOOKUP[expansion]}.webp`;
-}
+};
 export const getExpansionSlimImage = (expansion: EExpansion): string => {
   return `https://ik.imagekit.io/gearoptimizer/images/expansion-img/${EXPANSION_SLIM_IMAGE_LOOKUP[expansion]}.webp`;
-}
+};

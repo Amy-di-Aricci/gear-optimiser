@@ -41,12 +41,10 @@ export const OptimiserFilterContextProvider = memo(({ children }: PropsWithChild
     const seasonDungeons: Array<TLootSource> = SEASON_DUNGEONS_LOOKUP[selectedSeason];
     const slots = new Set(selectedSlot);
     return GEAR_STORE.filter((item) => {
-      if (
-        !(
-          seasonDungeons.includes(item.lootSource) ||
-          seasonRaids.includes((item.lootSource as TRaidBoss).raid)
-        )
-      ) {
+      if (!(
+        seasonDungeons.includes(item.lootSource) ||
+        seasonRaids.includes((item.lootSource as TRaidBoss).raid)
+      )) {
         return false;
       }
       // The weapon filter (MAINHAND) covers both one- and two-handed weapons
