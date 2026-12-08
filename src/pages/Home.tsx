@@ -1,7 +1,5 @@
-import { memo } from "react";
+import { memo } from 'react';
 
-export const Home = memo(()=>{
-    return <>
-    Home
-    </>
-})
+export const Home = memo(() => {
+  return <>Home</>;
+});
