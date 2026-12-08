@@ -41,7 +41,7 @@ updates:
       mui:
         patterns: ['@mui/*', '@emotion/*']
       vite:
-        patterns: ['vite', '@vitejs/*', 'vite-plugin-*', '@svgr/*']
+        patterns: ['vite', '@vitejs/*', 'vite-plugin-*', '@svgr/*', 'vitest', '@vitest/*']
       eslint:
         patterns:
           [
@@ -75,6 +75,8 @@ updates:
             '@types/react-dom',
             'vite',
             '@vitejs/*',
+            'vitest',
+            '@vitest/*',
             'eslint',
             '@eslint/*',
             'eslint-plugin-*',

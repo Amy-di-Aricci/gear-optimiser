@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Format, lint, typecheck, build, audit
+    name: Format, lint, typecheck, test, build, audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,6 +26,7 @@ jobs:
       - run: npm run format:check
       - run: npm run lint -- --max-warnings=0
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
