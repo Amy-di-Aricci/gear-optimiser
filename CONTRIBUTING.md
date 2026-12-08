@@ -10,16 +10,16 @@ By contributing you agree that your contribution is licensed under the project's
 
 1. Branch from `main` (`feature/…`, `fix/…`, `docs/…`).
 2. Keep commits focused, with an imperative subject line ("Add season selector").
-3. Open a pull request into `main` and fill in the template. CI must pass before merging; `main` is protected.
+3. Open a pull request into `main` and fill in the template. CI must pass before merging; `main` is protected. CI runs format check, lint, typecheck, build and `npm audit`, plus gitleaks, Semgrep and dependency review (`.github/workflows/`).
 4. `main` deploys to staging. Production deploys from the `deploy` branch, which only receives release pull requests from `main` ([release flow](https://github.com/Amy-di-Aricci/gear-optimizer-api/blob/main/docs/environments.md#release-flow)).
 5. Use your GitHub **noreply** email for commits (`git config user.email <id>+<user>@users.noreply.github.com`).
 
 ## Before you push
 
 ```bash
-npm run format      # not set up yet
-npm run lint
-npm run typecheck   # not set up yet; `npm run build` type-checks for now
+npm run format      # rewrites files; CI runs npm run format:check
+npm run lint        # CI runs it with --max-warnings=0
+npm run typecheck
 npm test            # not set up yet (Vitest + React Testing Library)
 npm run test:e2e    # not set up yet (Playwright)
 npm run build

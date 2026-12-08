@@ -108,11 +108,7 @@ export type TWowItemTrinket = TWowItemBase & {
 };
 
 export type TWowItem =
-  | TWowItemWeapon
-  | TWowItemArmor
-  | TWowItemMisc
-  | TWowItemOffhand
-  | TWowItemTrinket;
+  TWowItemWeapon | TWowItemArmor | TWowItemMisc | TWowItemOffhand | TWowItemTrinket;
 
 export const isWowItemWeapon = (wowItem: TWowItem): wowItem is TWowItemWeapon =>
   wowItem.slot === EItemSlot.MAINHAND || wowItem.slot === EItemSlot.TWOHAND;
