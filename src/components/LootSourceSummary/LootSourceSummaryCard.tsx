@@ -2,19 +2,21 @@ import { Collapse, Box, IconButton, Stack, Typography, useTheme } from '@mui/mat
 import { memo, useState } from 'react';
 import { useGetLootSourceFrequency } from './hooks/UseGetLootSourceFrequency';
 import { KeyboardArrowUp, KeyboardArrowDown } from '@mui/icons-material';
-import { GetLootSourceImage } from './utils';
+import { useGameData } from '../../data/GameDataContext';
 
 const COLLAPSED_ITEM_COUNT = 3;
 
 export const LootSourceSummaryCard = memo(() => {
   const theme = useTheme();
+  const { getLootSourceImage } = useGameData();
   const recommendationDisplayData = useGetLootSourceFrequency();
   const [isExpanded, setIsExpanded] = useState(false);
 
   const isExpandable = recommendationDisplayData.length > COLLAPSED_ITEM_COUNT;
   const alwaysVisibleData = recommendationDisplayData.slice(0, COLLAPSED_ITEM_COUNT);
   const collapsedData = recommendationDisplayData.slice(COLLAPSED_ITEM_COUNT);
-  const topSourceImg = GetLootSourceImage(recommendationDisplayData[0]?.lootSource ?? null);
+  const topSource = recommendationDisplayData[0]?.lootSource;
+  const topSourceImg = topSource ? getLootSourceImage(topSource) : '';
 
   return (
     <Stack

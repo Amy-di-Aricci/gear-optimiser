@@ -10,12 +10,6 @@ import {
   TWowItemTrinket,
 } from '../../types/items';
 import { formatName } from '../../utils/formatters';
-import { EDungeon, TLootSource, TRaidBoss } from '../../types/lootSources';
-import {
-  BOSS_NAMES_LOOKUP,
-  DUNGEONS_NAMES_LOOKUP,
-  RAID_NAMES_LOOKUP,
-} from '../../globals/lootSources';
 import { ERole } from '../../types/roles';
 
 export const getWowheadItemData = (itemId: number) => `item=${itemId}`;
@@ -80,17 +74,6 @@ export const getSlotDisplay = (item: TWowItem) => {
     return OFFHAND_TYPE_LOOKUP[item.offhandType];
   }
   return formatName(item.slot);
-};
-
-export const getSourceDisplayName = (lootSource: TLootSource) => {
-  if ((lootSource as TRaidBoss).bossName !== undefined) {
-    const raidName = RAID_NAMES_LOOKUP[(lootSource as TRaidBoss).raid];
-    const bossName = BOSS_NAMES_LOOKUP[(lootSource as TRaidBoss).bossName];
-    return `${bossName} - ${raidName}`;
-  } else if ((Object.values(EDungeon) as string[]).includes(lootSource.toString())) {
-    return DUNGEONS_NAMES_LOOKUP[lootSource as EDungeon];
-  }
-  return 'undefined';
 };
 
 export const hasSelectedRoles = (item: TWowItemTrinket, selectedRoles: Array<ERole>): boolean => {

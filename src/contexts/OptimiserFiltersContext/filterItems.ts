@@ -1,56 +1,49 @@
-import { ECharacterClass, ECharacterSpecName } from '../../types/spec';
 import {
+  EArmorType,
   EItemSlot,
+  EMainStat,
+  EOffhandType,
   ESecondaryStat,
+  EWeaponType,
   isWowItemArmor,
   isWowItemOffhand,
   isWowItemTrinket,
   isWowItemWeapon,
   TWowItem,
 } from '../../types/items';
+import type { TCharacterSpec } from '../../types/spec';
 import { hasSelectedRoles, hasSelectedSecondaryStats } from '../../components/ItemTable/utils';
-import { ALL_SPECS } from '../../globals/specs';
-import { classToArmorType, getAllClassSpecs, getItemMainStats } from '../../utils/mappers';
-import { TLootSource, TRaidBoss } from '../../types/lootSources';
-import { ESeason } from '../../types/seasons';
-import { SEASON_DUNGEONS_LOOKUP, SEASON_RAIDS_LOOKUP } from '../../globals/seasons';
+import { getItemMainStats } from '../../utils/mappers';
+import { ERole } from '../../types/roles';
 
 export type TItemFilters = {
-  selectedClass: ECharacterClass;
-  /** Empty means every spec of the selected class. */
-  selectedSpec: ECharacterSpecName[];
+  /** The class's armor type; `undefined` (unknown class) hides all armor. */
+  armorType: EArmorType | undefined;
+  /** The selected specs, or every spec of the class when none is selected. */
+  specs: TCharacterSpec[];
   /** Empty means every slot. */
   selectedSlot: EItemSlot[];
   /** Empty (or all four) means any secondary stats. */
   selectedStats: ESecondaryStat[];
-  selectedSeason: ESeason;
 };
 
 /**
- * Returns the items the selected class/specs can use, from the selected
- * season's loot sources. Pure: no React, so it can be unit-tested directly.
+ * Returns the items that the given specs can use. `items` is one season's
+ * data file, so there is no season filter here. Pure: no React, so it can
+ * be unit-tested directly.
  */
 export const filterItems = (
   items: TWowItem[],
-  { selectedClass, selectedSpec, selectedSlot, selectedStats, selectedSeason }: TItemFilters,
+  { armorType, specs, selectedSlot, selectedStats }: TItemFilters,
 ): TWowItem[] => {
-  const armorType = classToArmorType(selectedClass);
-  const specs = selectedSpec.length ? selectedSpec : getAllClassSpecs(selectedClass);
-  const specsDefs = specs.map((spec) => ALL_SPECS[spec]);
-  const roles = specsDefs.map((specDef) => specDef.role);
-  const mainStats = specsDefs.map((specDef) => specDef.mainStat);
-  const weaponTypes = new Set(specsDefs.map((specDef) => specDef.weaponTypes).flat());
-  const offhandTypes = new Set(specsDefs.map((specDef) => specDef.offhandTypes ?? []).flat());
-  const seasonRaids = SEASON_RAIDS_LOOKUP[selectedSeason];
-  const seasonDungeons: Array<TLootSource> = SEASON_DUNGEONS_LOOKUP[selectedSeason];
+  // The data files carry the API's string values; they equal the enum values
+  // (src/api/contract.test.ts), so these casts only change the static type.
+  const roles = specs.map((spec) => spec.role as ERole);
+  const mainStats = specs.map((spec) => spec.mainStat as EMainStat);
+  const weaponTypes = new Set(specs.flatMap((spec) => spec.weaponTypes as EWeaponType[]));
+  const offhandTypes = new Set(specs.flatMap((spec) => spec.offhandTypes as EOffhandType[]));
   const slots = new Set(selectedSlot);
   return items.filter((item) => {
-    if (!(
-      seasonDungeons.includes(item.lootSource) ||
-      seasonRaids.includes((item.lootSource as TRaidBoss).raid)
-    )) {
-      return false;
-    }
     // The weapon filter (MAINHAND) covers both one- and two-handed weapons
     const filterSlot = item.slot === EItemSlot.TWOHAND ? EItemSlot.MAINHAND : item.slot;
     if (slots.size && !slots.has(filterSlot)) {
