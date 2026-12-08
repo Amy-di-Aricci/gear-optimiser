@@ -34,9 +34,9 @@ jobs:
           }
       - run: npm run typecheck
       - run: npm test
-      # The snapshot needs a running API, which CI doesn't have; Netlify runs
-      # the full `npm run build`.
-      - run: npm run build:app
+      # No API in CI, so the snapshot step uses the bundled data (bundled-data/)
+      # and checks it hasn't been edited by hand.
+      - run: npm run build
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 

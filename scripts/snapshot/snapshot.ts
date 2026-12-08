@@ -192,3 +192,35 @@ export const buildSnapshot = async (
   files.push({ path: 'meta.json', contents: JSON.stringify(snapshotMeta, null, 2) });
   return files;
 };
+
+// common.<hash>.json or seasons/<CODE>.<hash>.json, nothing else: the names
+// come from meta.json, which for the bundled snapshot is a committed file.
+const SNAPSHOT_FILE = /^(common|seasons\/[A-Z0-9_]{1,16})\.([0-9a-f]{12})\.json$/;
+
+/**
+ * Checks a snapshot that was written earlier (the bundled one in the repo):
+ * every file meta.json names exists, has a safe name, and its content still
+ * matches the hash in its name. Files are served with a one-year immutable
+ * cache, so a hand edit that kept the old name would never reach browsers
+ * that already have the file; this catches it.
+ */
+export const checkSnapshotFiles = async (
+  readFile: (path: string) => Promise<string>,
+): Promise<{ meta: TSnapshotMeta; files: Map<string, string> }> => {
+  const meta = JSON.parse(await readFile('meta.json')) as TSnapshotMeta;
+  const paths = [meta.files.common, ...Object.values(meta.files.seasons)];
+  const files = new Map<string, string>();
+  for (const path of paths) {
+    const match = SNAPSHOT_FILE.exec(path);
+    if (!match)
+      throw new SnapshotError(`Unexpected file name in meta.json: ${JSON.stringify(path)}`);
+    const contents = await readFile(path);
+    if (contentHash(contents) !== match[2]) {
+      throw new SnapshotError(
+        `${path} was changed by hand: its content no longer matches the hash in its name. Regenerate it with 'npm run snapshot -- --bundle'.`,
+      );
+    }
+    files.set(path, contents);
+  }
+  return { meta, files };
+};

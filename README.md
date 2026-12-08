@@ -15,7 +15,7 @@ cp .env.example .env.local   # API_ORIGIN=http://localhost:3000
 npm run dev                  # fetches the data snapshot, then starts Vite
 ```
 
-`npm run dev` first runs `npm run snapshot -- --dev`, which saves the API's data to `public/data/`. If the API isn't running, it keeps the snapshot from last time. After you change data in the database, run `npm run snapshot` again; the open page picks it up within a minute or when you switch back to its tab.
+`npm run dev` first runs `npm run snapshot -- --dev`, which saves the API's data to `public/data/`. If the API isn't running, it keeps the snapshot from last time, or uses the bundled one (`bundled-data/`) if there is none. Without `API_ORIGIN` at all, it always uses the bundled snapshot, so the app runs without an API. After you change data in the database, run `npm run snapshot` again; the open page picks it up within a minute or when you switch back to its tab.
 
 ### Branches
 
