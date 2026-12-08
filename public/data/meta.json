@@ -1,0 +1,13 @@
+{
+  "dataVersion": 1,
+  "currentSeason": "MNS2",
+  "generatedAt": "2026-12-08T20:08:38.505Z",
+  "files": {
+    "common": "common.a830f94ce2de.json",
+    "seasons": {
+      "TWWS3": "seasons/TWWS3.b3240c01c995.json",
+      "MNS1": "seasons/MNS1.9e127615369b.json",
+      "MNS2": "seasons/MNS2.a51a4cb9a48f.json"
+    }
+  }
+}
