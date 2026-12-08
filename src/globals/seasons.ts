@@ -25,17 +25,17 @@ export const SEASON_INFO_LOOKUP: Record<ESeason, TSeason> = {
   },
 };
 
-export const EXPANSION_NAME_LOOKUP: Record<EExpansion, String> = {
+export const EXPANSION_NAME_LOOKUP: Record<EExpansion, string> = {
   [EExpansion.TWW]: 'The War Within',
   [EExpansion.MN]: 'Midnight',
 };
 
-export const EXPANSION_IMAGE_LOOKUP: Record<EExpansion, String> = {
+export const EXPANSION_IMAGE_LOOKUP: Record<EExpansion, string> = {
   [EExpansion.TWW]: 'war_within_key_art',
   [EExpansion.MN]: 'midnight_key_art',
 };
 
-export const EXPANSION_SLIM_IMAGE_LOOKUP: Record<EExpansion, String> = {
+export const EXPANSION_SLIM_IMAGE_LOOKUP: Record<EExpansion, string> = {
   [EExpansion.TWW]: 'war_within_key_art_slim',
   [EExpansion.MN]: 'midnight_key_art_slim',
 };
@@ -78,7 +78,7 @@ export const SEASON_RAIDS_LOOKUP: Record<ESeason, ERaid[]> = {
   [ESeason.MNS2]: [ERaid.TVA, ERaid.TG, ERaid.KTX],
 };
 
-export const SEASON_IMAGES_LOOKUP: Record<ESeason, String> = {
+export const SEASON_IMAGES_LOOKUP: Record<ESeason, string> = {
   [ESeason.TWWS3]: 'manaforge_omega',
   [ESeason.MNS1]: 'march_queldanas',
   [ESeason.MNS2]: 'venomous_abyss',

@@ -11,24 +11,24 @@ export enum ESeason {
 
 export type TSeason = {
   expansion: EExpansion;
-  seasonTierName: String;
-  seasonShortName: String;
+  seasonTierName: string;
+  seasonShortName: string;
 };
 
 export type TSeasonDisplayData = {
   season: ESeason;
 
   expansion: EExpansion;
-  expansionName: String;
+  expansionName: string;
 
-  seasonShortName: String;
-  seasonTierName: String;
-  seasonImage: String;
+  seasonShortName: string;
+  seasonTierName: string;
+  seasonImage: string;
 };
 
 export type TExpansionDisplayData = {
   expansion: EExpansion;
-  expansionName: String;
-  expansionImage: String;
-  expansionSlimImage: String;
+  expansionName: string;
+  expansionImage: string;
+  expansionSlimImage: string;
 };
