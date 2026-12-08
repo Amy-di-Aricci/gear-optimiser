@@ -7,10 +7,15 @@ Where is my loot!? is a **community fan project** for World of Warcraft players.
 
 ### Running locally
 
+Game data comes from the [API](https://github.com/Amy-di-Aricci/gear-optimizer-api), so run it first (its README: local Postgres, `npm run db:seed`, `npm run start:dev` on port 3000). Then, with Node 22.18 or newer:
+
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # API_ORIGIN=http://localhost:3000
+npm run dev                  # fetches the data snapshot, then starts Vite
 ```
+
+`npm run dev` first runs `npm run snapshot -- --dev`, which saves the API's data to `public/data/`. If the API isn't running, it keeps the snapshot from last time. After you change data in the database, run `npm run snapshot` again; the open page picks it up within a minute or when you switch back to its tab.
 
 ### Branches
 

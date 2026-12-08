@@ -7,25 +7,12 @@ import {
   EOffhandType,
   ESecondaryStat,
   EWeaponType,
-  TWowItem,
 } from '../../types/items';
-import { ECharacterClass, ECharacterSpecName } from '../../types/spec';
-import { ESeason } from '../../types/seasons';
-import { EDungeon, ERaid, ERaidBoss } from '../../types/lootSources';
 import { ERole } from '../../types/roles';
-
-// Fake items with public-looking data. Item IDs are arbitrary.
-const base = {
-  secondaryStats: [ESecondaryStat.CRIT, ESecondaryStat.HASTE],
-  specialEffect: null,
-  lootSource: EDungeon.AOF, // a Midnight Season 2 dungeon
-};
+import { fakeItem, SPECS } from '../../test/fixtures';
 
 let nextId = 1;
-const item = <T extends Partial<TWowItem>>(fields: T) => {
-  const itemId = nextId++;
-  return { ...base, name: `Item ${itemId}`, itemId, imgId: String(itemId), ...fields } as TWowItem;
-};
+const item = (fields: Parameters<typeof fakeItem>[1]) => fakeItem(nextId++, fields);
 
 const plateHelm = item({ slot: EItemSlot.HEAD, armorType: EArmorType.PLATE });
 const leatherHelm = item({ slot: EItemSlot.HEAD, armorType: EArmorType.LEATHER });
@@ -62,11 +49,6 @@ const healerTrinket = item({
   mainStats: [EMainStat.INT],
 });
 const ring = item({ slot: EItemSlot.FINGER, secondaryStats: [ESecondaryStat.VERS] });
-const raidRing = item({
-  slot: EItemSlot.FINGER,
-  lootSource: { raid: ERaid.KTX, bossName: ERaidBoss.KITHIX },
-});
-const oldSeasonRing = item({ slot: EItemSlot.FINGER, lootSource: EDungeon.FLOOD });
 
 const ALL = [
   plateHelm,
@@ -80,16 +62,14 @@ const ALL = [
   meleeTrinket,
   healerTrinket,
   ring,
-  raidRing,
-  oldSeasonRing,
 ];
 
+const deathKnight = [SPECS.blood, SPECS.frostDk, SPECS.unholy];
 const filters = (overrides: Partial<TItemFilters> = {}): TItemFilters => ({
-  selectedClass: ECharacterClass.DEATH_KNIGHT,
-  selectedSpec: [],
+  armorType: EArmorType.PLATE,
+  specs: deathKnight,
   selectedSlot: [],
   selectedStats: [],
-  selectedSeason: ESeason.MNS2,
   ...overrides,
 });
 
@@ -103,13 +83,12 @@ describe('filterItems', () => {
       tankTrinket,
       meleeTrinket,
       ring,
-      raidRing,
     ]);
   });
 
   it('narrows weapons and trinkets to the selected spec', () => {
-    // Blood DK uses 2H weapons only and is a tank.
-    const result = filterItems(ALL, filters({ selectedSpec: [ECharacterSpecName.BLOOD] }));
+    // Blood uses 2H weapons only and is a tank.
+    const result = filterItems(ALL, filters({ specs: [SPECS.blood] }));
     expect(result).toContain(twoHandSword);
     expect(result).toContain(tankTrinket);
     expect(result).not.toContain(oneHandSword);
@@ -117,21 +96,14 @@ describe('filterItems', () => {
   });
 
   it('offers shields only to specs that use them', () => {
-    const protWarrior = filters({
-      selectedClass: ECharacterClass.WARRIOR,
-      selectedSpec: [ECharacterSpecName.PROT_W],
-    });
-    expect(filterItems(ALL, protWarrior)).toContain(shield);
+    expect(filterItems(ALL, filters({ specs: [SPECS.protWarrior] }))).toContain(shield);
     expect(filterItems(ALL, filters())).not.toContain(shield);
   });
 
-  it('matches armor type and main stat for an agility class (Demon Hunter, Havoc)', () => {
+  it('matches armor type and main stat for an agility spec (Havoc)', () => {
     const result = filterItems(
       ALL,
-      filters({
-        selectedClass: ECharacterClass.DEMON_HUNTER,
-        selectedSpec: [ECharacterSpecName.HAVOC],
-      }),
+      filters({ armorType: EArmorType.LEATHER, specs: [SPECS.havoc] }),
     );
     expect(result).toContain(leatherHelm);
     expect(result).not.toContain(plateHelm);
@@ -143,9 +115,19 @@ describe('filterItems', () => {
     // Plate also carries Intellect, so only the armor type check keeps it from a Priest.
     const result = filterItems(
       ALL,
-      filters({ selectedClass: ECharacterClass.PRIEST, selectedSlot: [EItemSlot.HEAD] }),
+      filters({
+        armorType: EArmorType.CLOTH,
+        specs: [SPECS.holyPriest],
+        selectedSlot: [EItemSlot.HEAD],
+      }),
     );
     expect(result).toEqual([clothHelm]);
+  });
+
+  it('hides all armor for a class with no known armor type', () => {
+    const result = filterItems(ALL, filters({ armorType: undefined }));
+    expect(result).not.toContain(plateHelm);
+    expect(result).toContain(ring);
   });
 
   it('treats the weapon slot filter as covering two-handed weapons', () => {
@@ -156,16 +138,5 @@ describe('filterItems', () => {
   it('filters by secondary stats', () => {
     const result = filterItems(ALL, filters({ selectedStats: [ESecondaryStat.VERS] }));
     expect(result).toEqual([ring]);
-  });
-
-  it('keeps only loot from the selected season (dungeons and raids)', () => {
-    const result = filterItems(ALL, filters({ selectedSlot: [EItemSlot.FINGER] }));
-    expect(result).toEqual([ring, raidRing]);
-    expect(
-      filterItems(
-        ALL,
-        filters({ selectedSeason: ESeason.TWWS3, selectedSlot: [EItemSlot.FINGER] }),
-      ),
-    ).toEqual([oldSeasonRing]);
   });
 });

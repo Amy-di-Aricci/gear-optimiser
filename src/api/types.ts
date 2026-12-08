@@ -1,7 +1,7 @@
 // Short names for the API types generated from openapi.json (`npm run gen:api`).
 // Never hand-write API types: change the API's DTOs, copy its openapi.json
 // here and regenerate.
-import type { components, operations } from './schema.gen';
+import type { components, operations } from './schema.gen.ts';
 
 type Schemas = components['schemas'];
 

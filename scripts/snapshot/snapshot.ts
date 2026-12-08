@@ -12,29 +12,14 @@ import type {
   TApiSeason,
   TApiSeasonDetail,
 } from '../../src/api/types.ts';
+import type { TSnapshotCommon, TSnapshotMeta } from '../../src/api/snapshot.ts';
+
+export type { TSnapshotCommon, TSnapshotMeta };
 
 export const REQUEST_TIMEOUT_MS = 60_000;
 // Same rule as the API's season code parameter.
 const SEASON_CODE = /^[A-Z0-9_]{1,16}$/;
 const RETRY_STATUSES = new Set([502, 503, 504]);
-
-/** Contents of `public/data/common.<hash>.json`. */
-export type TSnapshotCommon = {
-  expansions: TApiExpansion[];
-  seasons: TApiSeasonDetail[];
-  classes: TApiCharacterClass[];
-};
-
-/** Contents of `public/data/meta.json`. File names are relative to `/data/`. */
-export type TSnapshotMeta = {
-  dataVersion: number;
-  currentSeason: string | null;
-  generatedAt: string;
-  files: {
-    common: string;
-    seasons: Record<string, string>;
-  };
-};
 
 export type TSnapshotFile = { path: string; contents: string };
 
