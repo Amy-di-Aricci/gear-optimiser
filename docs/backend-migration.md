@@ -69,10 +69,12 @@ What visitors experience:
 
 The full checklist is in the API repo, `docs/security.md`. Frontend-specific items:
 
-- Security headers in `public/_headers`: a strict **CSP**, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`. Check them with Mozilla HTTP Observatory and Google CSP Evaluator.
+- Security headers in `public/_headers` (done): a strict **CSP**, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`. Check them with Mozilla HTTP Observatory and Google CSP Evaluator.
   - **What a CSP is:** a list, sent with the page, of the places the browser may load scripts, styles, images, fonts and data from. If an attacker manages to inject a script tag pointing elsewhere, the browser refuses to run it.
-  - Allowed origins for public pages: the site itself, ImageKit (images), `wow.zamimg.com` (tooltip script, styles and images) and `nether.wowhead.com` (tooltip data). Admin site: itself and ImageKit only.
-- Ban `dangerouslySetInnerHTML` with an ESLint rule.
+  - Allowed origins for public pages: the site itself, ImageKit (images), `wow.zamimg.com` (tooltip script, styles and images, class/spec icons) and `nether.wowhead.com` (tooltip data, fetched with XHR, so `connect-src`). Admin site: itself and ImageKit only.
+  - `style-src` needs `'unsafe-inline'`: MUI (Emotion) injects `<style>` tags at runtime, and a static site can't hand out per-request nonces. Scripts stay strict: the Wowhead settings moved from an inline `<script>` to `public/wowhead-tooltips-config.js`.
+  - Netlify's deploy-preview toolbar (an iframe and a script from Netlify) is blocked by the CSP on previews. That's expected and doesn't affect the site.
+- Ban `dangerouslySetInnerHTML` with an ESLint rule (done: `no-restricted-syntax` in `eslint.config.js`).
 - Never persist user data (`/me`, wishlists, characters) to `localStorage` (see freshness above).
 - No secrets in the bundle: everything shipped to the browser is public.
 - Dependabot, `npm audit`, gitleaks and Semgrep in CI, same as the API repo.
