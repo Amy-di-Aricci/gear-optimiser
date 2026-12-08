@@ -1306,7 +1306,6 @@
     "lootSource": "STREETS",
     "roles": ["DPS_MELEE"],
     "imgId": "190652",
-    "armorType": "CLOTH",
     "mainStats": []
   },
   {
@@ -5860,8 +5859,7 @@
     "secondaryStats": ["CRIT", "MASTERY"],
     "specialEffect": null,
     "lootSource": "MR",
-    "imgId": "251132",
-    "armorType": "LEATHER"
+    "imgId": "251132"
   },
   {
     "name": "Summoner's Searing Shirt",
@@ -6141,8 +6139,7 @@
     "secondaryStats": ["HASTE", "MASTERY"],
     "specialEffect": null,
     "lootSource": "TBV",
-    "imgId": "251190",
-    "armorType": "MAIL"
+    "imgId": "251190"
   },
   {
     "name": "Taproot Ribs",
@@ -6661,8 +6658,7 @@
     "secondaryStats": ["VERS", "MASTERY"],
     "specialEffect": null,
     "lootSource": "KR",
-    "imgId": "159288",
-    "armorType": "MAIL"
+    "imgId": "159288"
   },
   {
     "name": "Loa-Blessed Chestguard",
@@ -6958,8 +6954,7 @@
     "secondaryStats": ["CRIT", "HASTE"],
     "specialEffect": null,
     "lootSource": "RLP",
-    "imgId": "193763",
-    "armorType": "MAIL"
+    "imgId": "193763"
   },
   {
     "name": "Invader's Firestorm Chestguard",
@@ -7662,8 +7657,7 @@
       "raid": "TVA",
       "bossName": "NEKZALI"
     },
-    "imgId": "268248",
-    "armorType": "LEATHER"
+    "imgId": "268248"
   },
   {
     "name": "Vestment of the Awakening",
@@ -8605,8 +8599,7 @@
       "raid": "TVA",
       "bossName": "COILED_ALTAR"
     },
-    "imgId": "268253",
-    "armorType": "LEATHER"
+    "imgId": "268253"
   },
   {
     "name": "Reckless Spirit Breastplate",
