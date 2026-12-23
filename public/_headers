@@ -1,0 +1,20 @@
+# Security headers for every page and file. Checked with Mozilla HTTP
+# Observatory and Google CSP Evaluator (docs/backend-migration.md, security).
+#
+# Content-Security-Policy: where the browser may load things from.
+#   script-src   our own files and Wowhead's tooltip script; no inline scripts.
+#   style-src    'unsafe-inline' because MUI (Emotion) injects <style> tags at
+#                runtime; plus Wowhead's tooltip stylesheet.
+#   img-src      ImageKit (item, instance and season art) and zamimg
+#                (class/spec/slot icons, tooltip images).
+#   connect-src  our own /data/ and /api/, and Wowhead's tooltip data.
+#   font-src     self-hosted Roboto only.
+# A new third-party origin needs an entry here (CONTRIBUTING.md).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://wow.zamimg.com; style-src 'self' 'unsafe-inline' https://wow.zamimg.com; img-src 'self' data: https://ik.imagekit.io https://wow.zamimg.com; font-src 'self'; connect-src 'self' https://nether.wowhead.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
