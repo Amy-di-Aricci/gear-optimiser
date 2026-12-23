@@ -1,8 +1,8 @@
 import { reduce } from 'lodash';
 import { useMemo } from 'react';
-import { getSourceDisplayName } from '../../ItemTable/utils';
 import { useOptimiserFilters } from '../../../contexts/OptimiserFiltersContext';
-import { TLootSource, TRaidBoss } from '../../../types/lootSources';
+import { isRaidBossSource, TLootSource } from '../../../types/items';
+import { useGameData } from '../../../data/GameDataContext';
 
 export type TLootSourceFrequency = {
   name: string;
@@ -14,15 +14,14 @@ export type TLootSourceFrequency = {
 // directly (two equal objects are still different references). Group by a
 // string built from their codes instead.
 const getLootSourceKey = (lootSource: TLootSource) =>
-  typeof lootSource === 'string'
-    ? lootSource
-    : `${(lootSource as TRaidBoss).raid}/${(lootSource as TRaidBoss).bossName}`;
+  isRaidBossSource(lootSource) ? `${lootSource.raid}/${lootSource.bossName}` : lootSource;
 
 // Loot sources of the filtered items, most items first. The single source of
 // truth for the summary card and tooltip: the card's background is the first
 // entry's image, so it always matches the top of the list.
 export const useGetLootSourceFrequency = () => {
   const { filteredItems } = useOptimiserFilters();
+  const { getLootSourceName } = useGameData();
 
   return useMemo(() => {
     const lootSourceFrequency = reduce(
@@ -34,7 +33,7 @@ export const useGetLootSourceFrequency = () => {
           entry.value += 1;
         } else {
           acc.set(key, {
-            name: getSourceDisplayName(currentItem.lootSource),
+            name: getLootSourceName(currentItem.lootSource),
             value: 1,
             lootSource: currentItem.lootSource,
           });
@@ -45,5 +44,5 @@ export const useGetLootSourceFrequency = () => {
     );
 
     return [...lootSourceFrequency.values()].sort((a, b) => b.value - a.value);
-  }, [filteredItems]);
+  }, [filteredItems, getLootSourceName]);
 };

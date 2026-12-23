@@ -1,13 +1,11 @@
 import { memo } from 'react';
-import { TExpansionDisplayData } from '../../types/seasons';
 import { Box, Stack, Typography } from '@mui/material';
 
 type TExpansionTileProps = {
-  expansion: TExpansionDisplayData;
-  //open: boolean;
+  name: string;
 };
 
-export const ExpansionTile = memo(({ expansion }: TExpansionTileProps) => {
+export const ExpansionTile = memo(({ name }: TExpansionTileProps) => {
   return (
     <>
       <Box sx={{ width: '100%' }}>
@@ -33,7 +31,7 @@ export const ExpansionTile = memo(({ expansion }: TExpansionTileProps) => {
                 fontWeight: 'bold',
               }}
             >
-              {expansion.expansionName}
+              {name}
             </Typography>
           </Stack>
         </Stack>

@@ -1,15 +1,15 @@
 import { memo } from 'react';
-import { ESeason, TSeasonDisplayData } from '../../types/seasons';
+import type { TApiSeason } from '../../api/types';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import { theme } from '../../theme';
-import { getSeasonImage } from '../../globals/seasons';
+import { instanceImageUrl } from '../../utils/images';
 
 type TSeasonTileProps = {
-  item: TSeasonDisplayData;
-  onClick: (item: ESeason) => void;
+  season: TApiSeason;
+  onClick: (seasonCode: string) => void;
 };
 
-export const SeasonTile = memo(({ item, onClick }: TSeasonTileProps) => {
+export const SeasonTile = memo(({ season, onClick }: TSeasonTileProps) => {
   return (
     <>
       <ButtonBase
@@ -19,7 +19,7 @@ export const SeasonTile = memo(({ item, onClick }: TSeasonTileProps) => {
           border: `solid ${theme.palette.grey[800]}20`,
           borderWidth: '0px 0px 1px 0px',
         }}
-        onClick={() => onClick(item.season)}
+        onClick={() => onClick(season.code)}
       >
         <Box
           sx={{
@@ -35,7 +35,7 @@ export const SeasonTile = memo(({ item, onClick }: TSeasonTileProps) => {
             sx={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url(${getSeasonImage(item.season)})`,
+              backgroundImage: `url(${instanceImageUrl(season.imageKey)})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }}
@@ -57,7 +57,7 @@ export const SeasonTile = memo(({ item, onClick }: TSeasonTileProps) => {
             }}
             variant="subtitle2"
           >
-            {item.seasonTierName}
+            {season.tierName}
           </Typography>
         </Box>
       </ButtonBase>

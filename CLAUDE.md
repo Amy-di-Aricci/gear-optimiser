@@ -4,7 +4,7 @@ React 19 + Vite + MUI frontend ("Where is my loot!?"), deployed on Netlify. Item
 
 ## Backend migration
 
-Game data is moving from bundled files (`src/store/`, `src/globals/`) to a NestJS API (`gear-optimizer-api` repo, also public).
+Game data comes from a NestJS API (`gear-optimizer-api` repo, also public) through a static snapshot: `npm run snapshot` writes `public/data/` at build time and the app reads it with TanStack Query (`src/data/`). Classes and specs are identified by Blizzard IDs.
 
 - Frontend part of the plan: `docs/backend-migration.md` (data fetching and freshness, admin panel, staging, frontend security, public-repo rules, tests).
 - Overview, phases, the full public-repo rules and the decisions log live in the API repo at `docs/overview.md`. Record cross-repo decisions there, not here.

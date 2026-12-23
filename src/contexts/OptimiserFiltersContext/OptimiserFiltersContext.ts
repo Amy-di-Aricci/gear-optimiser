@@ -1,27 +1,36 @@
 import { createContext } from 'react';
-import { ECharacterClass, ECharacterSpecName } from '../../types/spec';
 import { noop } from 'lodash';
-import { DEFAULT_CLASS, DEFAULT_SEASON } from './config';
 import { EItemSlot, ESecondaryStat, TWowItem } from '../../types/items';
-import { ESeason } from '../../types/seasons';
+
+/** Death Knight (Blizzard class ID 6) is selected on first load. */
+export const DEFAULT_CLASS_ID = 6;
 
 type TOptimiserFiltersContext = {
   filteredItems: TWowItem[];
-  selectedClass: ECharacterClass;
-  setSelectedClass: (newClass: ECharacterClass) => void;
-  selectedSpec: ECharacterSpecName[];
-  setSelectedSpec: (newSpec: ECharacterSpecName[]) => void;
+  /** The selected season's data file is still loading. */
+  isLoadingItems: boolean;
+  /** The selected season's data file failed to load. */
+  isItemsError: boolean;
+  /** Blizzard playable class ID. */
+  selectedClass: number;
+  setSelectedClass: (blizzardClassId: number) => void;
+  /** Blizzard spec IDs; empty means every spec of the class. */
+  selectedSpec: number[];
+  setSelectedSpec: (blizzardSpecIds: number[]) => void;
   selectedSlot: EItemSlot[];
   setSelectedSlot: (newSlot: EItemSlot[]) => void;
   selectedStats: ESecondaryStat[];
   setSelectedStats: (newStats: ESecondaryStat[]) => void;
-  selectedSeason: ESeason;
-  setSelectedSeason: (newSeason: ESeason) => void;
+  /** Season code, e.g. MNS2. */
+  selectedSeason: string;
+  setSelectedSeason: (seasonCode: string) => void;
 };
 
 export const OptimiserFiltersContext = createContext<TOptimiserFiltersContext>({
   filteredItems: [],
-  selectedClass: DEFAULT_CLASS,
+  isLoadingItems: false,
+  isItemsError: false,
+  selectedClass: DEFAULT_CLASS_ID,
   setSelectedClass: noop,
   selectedSpec: [],
   setSelectedSpec: noop,
@@ -29,6 +38,6 @@ export const OptimiserFiltersContext = createContext<TOptimiserFiltersContext>({
   setSelectedSlot: noop,
   selectedStats: [],
   setSelectedStats: noop,
-  selectedSeason: DEFAULT_SEASON,
+  selectedSeason: '',
   setSelectedSeason: noop,
 });

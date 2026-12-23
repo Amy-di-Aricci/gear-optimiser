@@ -1,4 +1,3 @@
-import { TLootSource } from './lootSources';
 import { ERole } from './roles';
 
 export enum EArmorType {
@@ -62,6 +61,17 @@ export enum ESecondaryStat {
   MASTERY = 'MASTERY',
 }
 
+/** Raid loot: raid and boss codes. Codes and names come from the data files. */
+export type TRaidBossSource = { raid: string; bossName: string };
+/** A dungeon code, or a raid boss. */
+export type TLootSource = string | TRaidBossSource;
+
+export const isRaidBossSource = (lootSource: TLootSource): lootSource is TRaidBossSource =>
+  typeof lootSource !== 'string';
+
+// Item shape of the season data files (API: GET /api/seasons/:code/items).
+// Kept as hand-written types with enums because the UI uses the enums as
+// constants; src/api/contract.test.ts checks they match openapi.json.
 export type TWowItemBase = {
   name: string;
   itemId: number;

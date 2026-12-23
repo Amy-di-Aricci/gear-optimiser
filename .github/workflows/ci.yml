@@ -34,6 +34,8 @@ jobs:
           }
       - run: npm run typecheck
       - run: npm test
+      # No API in CI, so the snapshot step uses the bundled data (bundled-data/)
+      # and checks it hasn't been edited by hand.
       - run: npm run build
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high

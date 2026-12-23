@@ -11,27 +11,26 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import {
-  getExpansionDisplayData,
-  getExpansionSlimImage,
-  getSeasonDisplayData,
-  getSeasonImage,
-  getSeasonsByExpansion,
-} from '../../globals/seasons';
 import { KeyboardArrowDown } from '@mui/icons-material';
 import { SeasonTile } from './SeasonTile';
-import { EExpansion, ESeason } from '../../types/seasons';
+import { useGameData } from '../../data/GameDataContext';
+import { expansionImageUrl, instanceImageUrl } from '../../utils/images';
 import { ExpansionTile } from './ExpansionTile';
 import { theme } from '../../theme';
 
 export const SeasonSelector = () => {
   const { selectedSeason, setSelectedSeason } = useOptimiserFilters();
+  const { expansions, seasons, getSeason } = useGameData();
   const [popAnchorEl, setPopAnchorEl] = useState<HTMLElement | null>(null);
   const [popoverOpen, setPopoverOpen] = useState(false);
-  const selectedSeasonInfo = useMemo(() => getSeasonDisplayData(selectedSeason), [selectedSeason]);
+  const selectedSeasonInfo = getSeason(selectedSeason);
+  const expansionName = useMemo(
+    () => new Map(expansions.map((expansion) => [expansion.code, expansion.name])),
+    [expansions],
+  );
 
-  const [accordionExpanded, setAccordionExpanded] = useState<EExpansion | false>(
-    selectedSeasonInfo.expansion,
+  const [accordionExpanded, setAccordionExpanded] = useState<string | false>(
+    selectedSeasonInfo?.expansion ?? false,
   );
 
   const handlePopoverOpen = (event: React.MouseEvent<HTMLElement>) => {
@@ -44,13 +43,13 @@ export const SeasonSelector = () => {
   };
 
   const handleAccordionChange =
-    (expansion: EExpansion) => (_event: React.SyntheticEvent, isExpanded: boolean) => {
+    (expansion: string) => (_event: React.SyntheticEvent, isExpanded: boolean) => {
       setAccordionExpanded(isExpanded ? expansion : false);
     };
 
-  const handleSeasonSelect = (item: ESeason) => {
-    setSelectedSeason(item);
-    setAccordionExpanded(getSeasonDisplayData(item).expansion);
+  const handleSeasonSelect = (code: string) => {
+    setSelectedSeason(code);
+    setAccordionExpanded(getSeason(code)?.expansion ?? false);
     handlePopoverClose();
   };
 
@@ -74,7 +73,7 @@ export const SeasonSelector = () => {
             sx={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url(${getSeasonImage(selectedSeason)})`,
+              backgroundImage: `url(${instanceImageUrl(selectedSeasonInfo?.imageKey)})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }}
@@ -103,7 +102,8 @@ export const SeasonSelector = () => {
           >
             <Stack sx={{ minWidth: 0 }} spacing={1}>
               <Typography variant="subtitle1">
-                {selectedSeasonInfo.expansionName} {selectedSeasonInfo.seasonShortName}
+                {expansionName.get(selectedSeasonInfo?.expansion ?? '')}{' '}
+                {selectedSeasonInfo?.shortName}
               </Typography>
 
               <Typography
@@ -114,7 +114,7 @@ export const SeasonSelector = () => {
                 }}
                 variant="subtitle2"
               >
-                {selectedSeasonInfo.seasonTierName}
+                {selectedSeasonInfo?.tierName}
               </Typography>
             </Stack>
 
@@ -161,45 +161,39 @@ export const SeasonSelector = () => {
           },
         }}
       >
-        {Object.values(EExpansion).map((expansion: EExpansion) => {
-          const expansionInfo = getExpansionDisplayData(expansion);
-
-          return (
-            <Accordion
-              key={expansion}
-              expanded={accordionExpanded === expansion}
-              onChange={handleAccordionChange(expansion)}
+        {expansions.map((expansion) => (
+          <Accordion
+            key={expansion.code}
+            expanded={accordionExpanded === expansion.code}
+            onChange={handleAccordionChange(expansion.code)}
+            sx={{
+              padding: 0,
+            }}
+          >
+            <AccordionSummary
               sx={{
-                padding: 0,
+                backgroundImage: `var(--tile-gradient-66-opaque), url(${expansionImageUrl(expansion.slimImageKey)})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                padding: '12px 24px',
+                border: `solid ${theme.palette.grey[800]}80`,
+                borderWidth: '0px 0px 1px 0px',
               }}
+              expandIcon={<KeyboardArrowDown />}
             >
-              <AccordionSummary
-                sx={{
-                  backgroundImage: `var(--tile-gradient-66-opaque), url(${getExpansionSlimImage(expansionInfo.expansion)})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  padding: '12px 24px',
-                  border: `solid ${theme.palette.grey[800]}80`,
-                  borderWidth: '0px 0px 1px 0px',
-                }}
-                expandIcon={<KeyboardArrowDown />}
-              >
-                <ExpansionTile expansion={expansionInfo} />
-              </AccordionSummary>
-              <AccordionDetails sx={{ padding: 0 }}>
-                <Stack>
-                  {getSeasonsByExpansion(expansion).map((season: ESeason) => (
-                    <SeasonTile
-                      key={season}
-                      item={getSeasonDisplayData(season)}
-                      onClick={handleSeasonSelect}
-                    />
+              <ExpansionTile name={expansion.name} />
+            </AccordionSummary>
+            <AccordionDetails sx={{ padding: 0 }}>
+              <Stack>
+                {seasons
+                  .filter((season) => season.expansion === expansion.code)
+                  .map((season) => (
+                    <SeasonTile key={season.code} season={season} onClick={handleSeasonSelect} />
                   ))}
-                </Stack>
-              </AccordionDetails>
-            </Accordion>
-          );
-        })}
+              </Stack>
+            </AccordionDetails>
+          </Accordion>
+        ))}
       </Popover>
     </>
   );

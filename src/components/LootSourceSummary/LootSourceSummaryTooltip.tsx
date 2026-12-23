@@ -19,6 +19,7 @@ export const LootSourceSummaryTooltip = memo(() => {
             {tooltipDisplayData.map((data) => {
               return (
                 <Stack
+                  key={data.name}
                   direction="row"
                   sx={{
                     minWidth: 200,
