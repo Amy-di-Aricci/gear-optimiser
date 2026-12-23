@@ -25,6 +25,13 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint -- --max-warnings=0
+      - name: Generated API types match openapi.json
+        run: |
+          npm run gen:api
+          git diff --exit-code -- src/api/schema.gen.ts || {
+            echo "::error::src/api/schema.gen.ts is out of date. Run 'npm run gen:api' and commit the result."
+            exit 1
+          }
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

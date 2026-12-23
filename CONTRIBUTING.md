@@ -25,7 +25,7 @@ npm run test:e2e    # not set up yet (Playwright)
 npm run build
 ```
 
-If the API changed: copy its `openapi.json` to the repo root, run `npm run gen:api` (not set up yet) and commit both. CI fails while our `openapi.json` differs from the API's on the same branch.
+If the API changed: copy its `openapi.json` to the repo root, run `npm run gen:api` and commit both. It regenerates `src/api/schema.gen.ts`; import API types through `src/api/types.ts`. CI fails while our `openapi.json` differs from the API's on the same branch.
 
 ## Rules that are easy to miss
 

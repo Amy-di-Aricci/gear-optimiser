@@ -15,6 +15,6 @@ export default defineConfig({
   test: {
     // jsdom gives tests a browser-like `window`/`document` for React Testing Library.
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
   },
 });
